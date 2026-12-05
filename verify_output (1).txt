@@ -1,0 +1,23 @@
+=== 1. PBR k-copy POVM and n-copy lifting verification ===
+  d=2, r=0.72, phase=+0.00 -> k=3, theta*=2.10092 | ortho_err=8.88e-16, comp_err=0.00e+00, min_eig=-3.14e-16, max_precl=7.88e-18, max_rest=4.81e-16
+  d=2, r=0.80, phase=+0.73 -> k=3, theta*=1.62706 | ortho_err=3.97e-16, comp_err=0.00e+00, min_eig=-9.38e-16, max_precl=1.79e-17, max_rest=1.13e-15
+  d=3, r=0.75, phase=-1.15 -> k=3, theta*=1.95839 | ortho_err=1.11e-15, comp_err=0.00e+00, min_eig=-1.66e-15, max_precl=3.18e-17, max_rest=9.88e-16
+  d=3, r=0.85, phase=+2.31 -> k=3, theta*=1.00839 | ortho_err=4.44e-16, comp_err=0.00e+00, min_eig=-1.29e-15, max_precl=2.05e-17, max_rest=7.00e-16
+  d=4, r=0.78, phase=+0.42 -> k=3, theta*=1.77842 | ortho_err=2.44e-15, comp_err=0.00e+00, min_eig=-4.34e-15, max_precl=3.04e-18, max_rest=3.60e-16
+  d=5, r=0.74, phase=-0.61 -> k=3, theta*=2.00933 | ortho_err=1.55e-15, comp_err=0.00e+00, min_eig=-6.61e-16, max_precl=6.35e-18, max_rest=1.05e-15
+  Lifted n=4, A=[0, 2, 3]: comp_err=0.00e+00, min_eig=-9.53e-16, max_precl=1.22e-17, max_rest=8.88e-16
+
+=== 2. Sharpness example for k = 3 (weight <= 2 distribution) ===
+  N= 3: all p_i=1/3 in (0,1), max_PUC_err=0.00e+00, max_weight>=3_prob=0.00e+00, decoding_error=0.333333
+  N= 4: all p_i=1/4 in (0,1), max_PUC_err=0.00e+00, max_weight>=3_prob=0.00e+00, decoding_error=0.250000
+  N= 5: all p_i=1/5 in (0,1), max_PUC_err=6.94e-18, max_weight>=3_prob=0.00e+00, decoding_error=0.200000
+  N= 6: all p_i=1/6 in (0,1), max_PUC_err=6.94e-18, max_weight>=3_prob=0.00e+00, decoding_error=0.166667
+  N= 8: all p_i=1/8 in (0,1), max_PUC_err=0.00e+00, max_weight>=3_prob=0.00e+00, decoding_error=0.125000
+  N=10: all p_i=1/10 in (0,1), max_PUC_err=1.73e-18, max_weight>=3_prob=0.00e+00, decoding_error=0.100000
+
+=== 3. Pairwise-independence Chebyshev block-event verification ===
+  F_2^3 linear pairwise-indep ensemble (N=7, p_i=0.5): exact Var(Y)=L/4 verified, P(Y=0)=0.12500 <= 2/N=0.28571
+  F_2^4 linear pairwise-indep ensemble (N=15, p_i=0.5): exact Var(Y)=L/4 verified, P(Y=0)=0.06250 <= 2/N=0.13333
+  F_2^5 linear pairwise-indep ensemble (N=31, p_i=0.5): exact Var(Y)=L/4 verified, P(Y=0)=0.03125 <= 2/N=0.06452
+
+ALL CHECKS PASSED.

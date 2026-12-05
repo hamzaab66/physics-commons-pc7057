@@ -1,0 +1,74 @@
+# PC-7057 Lean 4 Verification Transcript (`submission/Solution.lean`)
+
+Toolchain & pinned dependencies (matching `OpenPhysics-Bench/physics-commons-tasks` PC-007057):
+- Lean:    Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+- Physlib: 4a0b4acf65e13854b5c99a167749d295f849c958
+- Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+File verified:
+- Path:   submission/Solution.lean
+- Size:   2,035 lines, 100,564 bytes (limit: 2,000,000 bytes)
+- SHA256: 8cc0a011d06d5ba7ff96cd898b3f1b242732e878b2c7bd986e4470833cfa626a
+
+`check.py` pre-screen checks:
+- Size within `MAX_BYTES = 2_000_000`: PASS (`100,564 <= 2,000,000`)
+- `FORBIDDEN` regexes (`debug.skipKernelTC`, custom elabs/macros, `import Challenge`, `@[implemented_by]`/`@[extern]`): PASS (`0` matches)
+- `sorry` occurrences in non-comment code: `0`
+
+`comparator.json`:
+```json
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["high_overlap_single_copy_decoding"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
+```
+
+## 1. Axiom Check
+
+Command:
+```bash
+printf 'import Solution\n#print axioms high_overlap_single_copy_decoding\n' | lake env lean --stdin
+```
+
+Output (exit code 0):
+```text
+'high_overlap_single_copy_decoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## 2. `lake comparator` Verification Against `Challenge.lean`
+
+Note: Run locally with `--inadvisably-no-sandbox` only because the local Physlib/Mathlib checkout is stored under the user home directory rather than `/opt/lean-env` (bubblewrap mounts a tmpfs over `/home`). Statement matching, axiom checking, `leanexport`, and full Lean default kernel replay are identical; the official judge container runs `check.py` / `lake comparator` inside `/opt/lean-env` with bubblewrap sandboxing.
+
+Command:
+```bash
+lake comparator --inadvisably-no-sandbox --config comparator.json
+```
+
+Output (exit code 0):
+```text
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:85:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, high_overlap_single_copy_decoding, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [3385/3386] Replayed Solution
+warning: Solution.lean: imports `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Complex.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3386 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, high_overlap_single_copy_decoding, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+```
